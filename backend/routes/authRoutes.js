@@ -1,5 +1,4 @@
 
-
 const protect = require("../middleware/authMiddleware");
 const jwt = require("jsonwebtoken");
 const express = require("express");
@@ -92,6 +91,7 @@ router.post("/login", async (req, res) => {
     password,
     user.password
 );
+console.log("PASSWORD MATCH:", isMatch);
 
         if (!isMatch) {
             return res.status(401).json({
@@ -100,6 +100,7 @@ router.post("/login", async (req, res) => {
             });
         }
 
+        console.log("JWT SECRET LOADED:", !!process.env.JWT_SECRET);
         const token = jwt.sign(
             { id: user._id, role: user.role },
             process.env.JWT_SECRET,
