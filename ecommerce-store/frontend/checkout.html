@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | ShopEase</title>
+    <link rel="stylesheet" href="auth.css">
+
+    <style>
+        .checkout-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 25px;
+        }
+
+        .checkout-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(0,0,0,.07);
+        }
+
+        .checkout-card h2 { margin-top: 0; }
+
+        .checkout-form input,
+        .checkout-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 7px 0 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font: inherit;
+        }
+
+        .checkout-form label { font-weight: 600; }
+
+        .payment-option {
+            display: block;
+            padding: 14px;
+            margin: 12px 0;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .payment-option input {
+            width: auto;
+            margin: 0 8px 0 0;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 19px;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        .place-order {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            border: 0;
+            border-radius: 9px;
+            background: #3157d5;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        #order-message {
+            margin-top: 15px;
+            color: #15803d;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 700px) {
+            .checkout-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="auth-header">
+    <a href="index.html" class="brand">Shop<span>Ease.</span></a>
+    <a href="index.html" class="back-home">← Back to Store</a>
+</header>
+
+<main class="checkout-container">
+
+    <section class="checkout-card">
+        <h1>Checkout</h1>
+        <p>Enter your delivery details.</p>
+
+        <form id="checkout-form" class="checkout-form">
+
+            <label for="customer-name">Full Name</label>
+            <input type="text" id="customer-name" required minlength="2">
+
+            <label for="customer-email">Email Address</label>
+            <input type="email" id="customer-email" required>
+
+            <label for="customer-phone">Phone Number</label>
+            <input type="tel" id="customer-phone"
+                   pattern="[0-9]{10}" maxlength="10"
+                   placeholder="10 digit mobile number" required>
+
+            <label for="customer-address">Delivery Address</label>
+            <textarea id="customer-address" rows="4"
+                      placeholder="House number, street, city, state, PIN code"
+                      required></textarea>
+
+            <h2>Payment Method</h2>
+
+            <label class="payment-option">
+                <input type="radio" name="payment" value="COD" checked>
+                Cash on Delivery
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="payment" value="UPI">
+                UPI Payment (Demo)
+            </label>
+
+            <button type="submit" class="place-order">
+                Place Order
+            </button>
+
+            <p id="order-message" role="status"></p>
+
+        </form>
+    </section>
+
+    <aside class="checkout-card">
+        <h2>Order Summary</h2>
+        <div id="checkout-items"></div>
+
+        <div class="order-total">
+            <span>Total</span>
+            <span id="checkout-total">₹0</span>
+        </div>
+    </aside>
+
+</main>
+
+<script src="products.js"></script>
+<script src="checkout.js"></script>
+
+</body>
+</html>

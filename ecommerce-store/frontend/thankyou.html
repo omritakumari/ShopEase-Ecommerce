@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | ShopEase</title>
+    <link rel="stylesheet" href="auth.css">
+
+    <style>
+        .success-wrapper {
+            max-width: 750px;
+            margin: 50px auto;
+            padding: 25px;
+        }
+
+        .success-card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 8px 25px rgba(0,0,0,.06);
+        }
+
+        .success-icon {
+            font-size: 55px;
+            text-align: center;
+        }
+
+        .success-card h1 {
+            text-align: center;
+            color: #16834a;
+            margin: 15px 0;
+        }
+
+        .success-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .success-details {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .success-details p {
+            margin: 10px 0;
+        }
+
+        .success-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .success-total {
+            font-size: 21px;
+            font-weight: bold;
+            color: #16834a;
+            margin-top: 20px;
+        }
+
+        .success-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .success-actions a {
+            text-decoration: none;
+            padding: 13px 20px;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-weight: 600;
+        }
+
+        .success-actions a.secondary {
+            background: #e5e7eb;
+            color: #222;
+        }
+
+        @media(max-width: 600px) {
+            .success-wrapper {
+                margin: 20px auto;
+                padding: 12px;
+            }
+
+            .success-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="success-wrapper">
+        <div class="success-card">
+
+            <div class="success-icon">✅</div>
+
+            <h1>Order Placed Successfully!</h1>
+
+            <p class="success-subtitle">
+                Thank you for shopping with ShopEase.
+                Your order has been received.
+            </p>
+
+            <div id="success-message">
+                Loading order details...
+            </div>
+
+            <div class="success-actions">
+                <a href="account.html">View My Orders</a>
+                <a href="index.html" class="secondary">Continue Shopping</a>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="thankyou.js"></script>
+</body>
+</html>

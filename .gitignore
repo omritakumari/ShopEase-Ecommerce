@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+ecommerce-store/node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+ecommerce-store/.env
+ecommerce-store/.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db

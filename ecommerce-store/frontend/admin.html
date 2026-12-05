@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .orders-table th,
+        .orders-table td {
+            padding: 14px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .orders-table th {
+            background: #3157d5;
+            color: white;
+        }
+
+        .orders-table select,
+        .orders-table button {
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+        .orders-table button {
+            background: #3157d5;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #admin-message {
+            margin: 15px 0;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="admin-container">
+        <div class="admin-header">
+            <div>
+                <h1>ShopEase Admin Dashboard</h1>
+                <p>Manage customer orders</p>
+            </div>
+            <button id="refresh-orders">Refresh Orders</button>
+        </div>
+
+        <p id="admin-message"></p>
+
+<section class="add-product-section">
+    <h2>Add New Product</h2>
+
+    <form id="add-product-form">
+
+        <input
+            type="text"
+            id="product-name"
+            placeholder="Product Name"
+            required
+        >
+
+        <input
+            type="text"
+            id="product-category"
+            placeholder="Category (Electronics, Fashion)"
+            required
+        >
+
+        <input
+            type="number"
+            id="product-price"
+            placeholder="Price"
+            min="0"
+            required
+        >
+
+        <input
+            type="number"
+            id="product-rating"
+            placeholder="Rating (0 to 5)"
+            min="0"
+            max="5"
+            step="0.1"
+            value="0"
+        >
+
+        <input
+            type="text"
+            id="product-tag"
+            placeholder="Tag (BESTSELLER, NEW)"
+        >
+
+        <input
+            type="url"
+            id="product-image"
+            placeholder="Product Image URL"
+            required
+        >
+
+        <textarea
+            id="product-description"
+            placeholder="Product Description"
+            required
+        ></textarea>
+
+        <input
+            type="number"
+            id="product-stock"
+            placeholder="Available Stock"
+            min="0"
+            required
+        >
+
+        <button type="submit">Add Product</button>
+        </form>
+
+<section class="manage-products-section">
+    <h2>Manage Products</h2>
+    <button type="button" id="refresh-products">
+        Refresh Products
+    </button>
+
+    <div id="admin-products">
+        Loading products...
+    </div>
+
+<section id="edit-product-section" hidden>
+    <h2>Edit Product</h2>
+
+    <form id="edit-product-form">
+        <input type="hidden" id="edit-product-id">
+
+        <input
+            type="text"
+            id="edit-product-name"
+            placeholder="Product Name"
+            required
+        >
+
+        <input
+            type="text"
+            id="edit-product-category"
+            placeholder="Category"
+            required
+        >
+
+        <input
+            type="number"
+            id="edit-product-price"
+            placeholder="Price"
+            min="0"
+            required
+        >
+
+        <input
+            type="number"
+            id="edit-product-rating"
+            placeholder="Rating"
+            min="0"
+            max="5"
+            step="0.1"
+            required
+        >
+
+        <input
+            type="text"
+            id="edit-product-tag"
+            placeholder="Product Tag"
+        >
+
+        <input
+            type="url"
+            id="edit-product-image"
+            placeholder="Image URL"
+            required
+        >
+
+        <textarea
+            id="edit-product-description"
+            placeholder="Product Description"
+            required
+        ></textarea>
+
+        <input
+            type="number"
+            id="edit-product-stock"
+            placeholder="Stock"
+            min="0"
+            required
+        >
+
+        <button type="submit">Save Changes</button>
+        <button type="button" id="cancel-edit-product">
+            Cancel
+        </button>
+    </form>
+</section>
+
+</section>
+
+
+    </form>
+</section>
+
+
+        <div class="table-wrapper">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Total</th>
+                        <th>Payment</th>
+                        <th>Status</th>
+                        <th>Update</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-orders">
+                    <tr>
+                        <td colspan="6">Loading orders...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>

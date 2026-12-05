@@ -1,0 +1,586 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="ShopEase - Discover premium products at amazing prices.">
+
+    <meta name="theme-color" content="#ffffff">
+
+    <title>ShopEase | Online Shopping Store</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement">
+        Free shipping on orders above ₹999
+        <span>|</span>
+        Exclusive online offers
+    </div>
+
+
+  
+
+<!-- HEADER -->
+<header class="header">
+
+    <a href="index.html" class="logo">
+        Shop<span>Ease.</span>
+    </a>
+
+<nav class="navigation" id="navigation">
+    <a href="index.html" class="active">Home</a>
+    <a href="#products">Shop</a>
+    <a href="#categories">Categories</a>
+    <a href="#footer">About</a>
+
+    <a href="admin.html" id="admin-dashboard-link" hidden>
+        Admin Dashboard
+    </a>
+</nav>
+
+
+
+    <div class="header-actions">
+
+        <div class="search-box">
+            <span>⌕</span>
+            <input
+                type="search"
+                id="search-input"
+                placeholder="Search products..."
+            >
+        </div>
+
+        <div class="auth-actions">
+
+    <a href="login.html" class="login-link">Sign In</a>
+
+    <a href="register.html" class="signup-btn">
+        Create Account <span>→</span>
+    </a>
+</div>
+
+        <a href="cart.html" class="cart-page-link">
+    🛒 Cart Page
+</a>
+<a href="wishlist.html" class="wishlist-page-link">
+    ❤️ Wishlist
+</a>
+        <button class="icon-btn cart-button" id="cart-open" aria-label="Open cart">
+    🛍️ Cart
+    <span class="cart-count" id="cart-count">0</span>
+</button>
+
+        <button class="menu-btn" id="menu-btn" aria-label="Toggle menu">
+            ☰
+        </button>
+
+    </div>
+</header>
+
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    NEW COLLECTION 2026
+                </span>
+
+                <h1>
+                    Shopping made
+                    <span>beautiful.</span>
+                </h1>
+
+                <p>
+                    Discover products you'll love.
+                    Explore quality, style and amazing deals
+                    all in one place.
+                </p>
+
+                <a href="#products" class="primary-btn">
+                    Explore Collection →
+                </a>
+
+                <div class="hero-stats">
+
+                    <div>
+                        <strong>500+</strong>
+                        <small>Products</small>
+                    </div>
+
+                    <div>
+                        <strong>10K+</strong>
+                        <small>Happy Customers</small>
+                    </div>
+
+                    <div>
+                        <strong>4.8/5</strong>
+                        <small>Customer Rating</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1000"
+                    alt="Modern shopping collection">
+
+                <div class="floating-card">
+
+                    <span>✨</span>
+
+                    <div>
+                        <strong>Special Offers</strong>
+                        <small>Discover today's deals</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORY SECTION -->
+        <section
+            class="section categories-section"
+            id="categories">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">
+                        EXPLORE MORE
+                    </span>
+
+                    <h2>Shop by Category</h2>
+                </div>
+
+            </div>
+
+
+            <div class="category-list">
+
+                <button
+                    class="category-card active"
+                    data-category="All">
+
+                    <span>✦</span>
+                    <strong>All Products</strong>
+
+                </button>
+
+
+                <button
+                    class="category-card"
+                    data-category="Electronics">
+
+                    <span>🎧</span>
+                    <strong>Electronics</strong>
+
+                </button>
+
+
+                <button
+                    class="category-card"
+                    data-category="Fashion">
+
+                    <span>👕</span>
+                    <strong>Fashion</strong>
+
+                </button>
+
+
+                <button
+                    class="category-card"
+                    data-category="Accessories">
+
+                    <span>⌚</span>
+                    <strong>Accessories</strong>
+
+                </button>
+
+
+                <button
+                    class="category-card"
+                    data-category="Footwear">
+
+                    <span>👟</span>
+                    <strong>Footwear</strong>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCT SECTION -->
+        <section
+            class="section products-section"
+            id="products">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        OUR COLLECTION
+                    </span>
+
+                    <h2>Featured Products</h2>
+
+                    <p>
+                        Discover products selected just for you.
+                    </p>
+
+                </div>
+
+                <span id="product-total">
+                    0 Products
+                </span>
+              
+</div>
+
+<div class="product-toolbar">
+
+    <div class="sort-container">
+        <label for="sort-products">Sort By:</label>
+
+<div class="price-filter-container">
+
+    <label for="price-filter">Filter by Price:</label>
+
+    <select id="price-filter">
+
+        <option value="all">All Prices</option>
+
+        <option value="under-500">Under ₹500</option>
+
+        <option value="500-1000">₹500 - ₹1,000</option>
+
+        <option value="1000-2000">₹1,000 - ₹2,000</option>
+
+        <option value="2000-5000">₹2,000 - ₹5,000</option>
+
+    </select>
+
+</div>
+
+
+        <select id="sort-products">
+            <option value="default">Featured Products</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+        </select>
+    </div>
+
+</div>
+
+
+
+            </div>
+
+
+            <!-- PRODUCTS GENERATED BY JAVASCRIPT -->
+            <div
+                class="product-grid"
+                id="product-container">
+
+            </div>
+
+
+            <!-- EMPTY SEARCH MESSAGE -->
+            <div
+                id="empty-message"
+                hidden>
+
+                <h3>No Products Found</h3>
+
+                <p>
+                    Try searching for another product.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROMOTIONAL BANNER -->
+        <section class="promo-banner">
+
+            <div>
+
+                <span class="eyebrow">
+                    LIMITED TIME OFFER
+                </span>
+
+                <h2>
+                    Upgrade your lifestyle.
+                </h2>
+
+                <p>
+                    Find your favourite products at great prices.
+                </p>
+
+                <a href="#products" class="light-btn">
+                    Shop Now →
+                </a>
+
+            </div>
+
+            <div class="promo-symbol">
+                ✦
+            </div>
+
+        </section>
+
+
+        <!-- BENEFITS SECTION -->
+        <section class="benefits">
+
+            <div class="benefit">
+
+                <span>🚚</span>
+
+                <div>
+                    <strong>Free Delivery</strong>
+                    <p>On orders above ₹999</p>
+                </div>
+
+            </div>
+
+
+            <div class="benefit">
+
+                <span>🔒</span>
+
+                <div>
+                    <strong>Secure Shopping</strong>
+                    <p>Your data stays protected</p>
+                </div>
+
+            </div>
+
+
+            <div class="benefit">
+
+                <span>↩️</span>
+
+                <div>
+                    <strong>Easy Returns</strong>
+                    <p>Simple return experience</p>
+                </div>
+
+            </div>
+
+
+            <div class="benefit">
+
+                <span>💬</span>
+
+                <div>
+                    <strong>Customer Support</strong>
+                    <p>We're here to help</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- CART OVERLAY -->
+    <div
+        class="cart-overlay"
+        id="cart-overlay">
+    </div>
+
+
+    <!-- SHOPPING CART DRAWER -->
+    <aside
+        class="cart-drawer"
+        id="cart-drawer">
+
+        <div class="cart-header">
+
+            <div>
+
+                <h2>Your Cart</h2>
+
+                <p id="cart-subtitle">
+                    0 items
+                </p>
+
+            </div>
+
+            <button
+                id="cart-close"
+                class="close-btn"
+                aria-label="Close cart">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <!-- CART ITEMS -->
+        <div
+            class="cart-items"
+            id="cart-items">
+
+            <!-- Generated by JavaScript -->
+
+        </div>
+
+
+        <!-- CART FOOTER -->
+        <div class="cart-footer">
+
+            <div class="cart-total">
+
+                <strong>Subtotal</strong>
+
+                <strong id="cart-total">
+                    ₹0
+                </strong>
+
+            </div>
+
+            <button
+    class="checkout-btn"
+    id="checkout-btn"
+    onclick="window.location.href='checkout.html'">
+
+    Proceed to Checkout →
+</button>
+
+            <p>
+                Shipping and taxes calculated at checkout.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- FOOTER -->
+    <footer id="footer">
+
+        <div class="footer-content">
+
+            <div>
+
+                <a href="index.html" class="logo footer-logo">
+                    Shop<span>Ease.</span>
+                </a>
+
+                <p>
+                    Your destination for quality products
+                    and great shopping.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <a href="#">Home</a>
+                <a href="#products">Shop</a>
+                <a href="#categories">Categories</a>
+
+            </div>
+
+
+            <div>
+
+                <h3>Customer Service</h3>
+
+                <a href="#">Contact Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Return Policy</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 ShopEase. All rights reserved.
+
+        </div>
+
+    </footer>
+
+
+    <!-- TOAST NOTIFICATION -->
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite">
+    </div>
+
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+
+<script>
+    const adminLink = document.getElementById("admin-dashboard-link");
+
+    const token =
+        localStorage.getItem("shopease_token") ||
+        sessionStorage.getItem("shopease_token");
+
+    if (token && adminLink) {
+        try {
+            const payload = JSON.parse(
+                atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))
+            );
+
+            if (payload.role === "admin") {
+                adminLink.hidden = false;
+            }
+        } catch (error) {
+            console.error("Unable to verify admin role:", error);
+        }
+    }
+</script>
+
+</body>
+</html>

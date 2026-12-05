@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Cart | ShopEase</title>
+
+    <link rel="stylesheet" href="cart.css">
+</head>
+
+<body>
+
+<header class="cart-header">
+    <a href="index.html" class="logo">
+        Shop<span>Ease.</span>
+    </a>
+
+    <a href="index.html" class="continue-link">
+        ← Continue Shopping
+    </a>
+</header>
+
+<main class="cart-container">
+
+    <h1>Shopping Cart</h1>
+    <p class="cart-description">Review your selected products</p>
+
+    <div class="cart-layout">
+
+        <section class="cart-products">
+            <div id="cart-page-items"></div>
+        </section>
+
+        <aside class="order-summary">
+
+            <h2>Order Summary</h2>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="cart-page-subtotal">₹0</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Delivery</span>
+                <strong>Free</strong>
+            </div>
+
+            <hr>
+
+            <div class="summary-row grand-total">
+                <span>Total</span>
+                <strong id="cart-page-total">₹0</strong>
+            </div>
+
+            <button id="cart-checkout-btn">
+                Proceed to Checkout →
+            </button>
+
+            <a href="index.html" class="continue-shopping">
+                Continue Shopping
+            </a>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<script src="products.js"></script>
+<script src="cart.js"></script>
+
+</body>
+</html>

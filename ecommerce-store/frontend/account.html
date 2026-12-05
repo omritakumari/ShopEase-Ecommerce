@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | ShopEase</title>
+    <link rel="stylesheet" href="auth.css">
+    <style>
+
+/* ORDER TRACKING TIMELINE */
+
+.tracking-timeline {
+    margin: 20px 0;
+    padding: 15px;
+    background: #ffffff;
+    border-radius: 12px;
+}
+
+.tracking-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    position: relative;
+    padding-bottom: 25px;
+}
+
+.tracking-step:last-child {
+    padding-bottom: 0;
+}
+
+.tracking-circle {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 50%;
+    background: #e5e7eb;
+    color: #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    position: relative;
+    z-index: 1;
+}
+
+.tracking-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 32px;
+    height: calc(100% - 32px);
+    width: 2px;
+    background: #e5e7eb;
+}
+
+.tracking-step.completed .tracking-circle {
+    background: #16a34a;
+    color: white;
+}
+
+.tracking-step.completed:not(:last-child)::after {
+    background: #16a34a;
+}
+
+.tracking-step.active .tracking-circle {
+    background: #2563eb;
+    color: white;
+    box-shadow: 0 0 0 5px #dbeafe;
+}
+
+.tracking-content strong {
+    display: block;
+    margin: 5px 0;
+    color: #222;
+}
+
+.tracking-content p {
+    color: #777;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.cancelled-status {
+    color: #dc2626;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+        .account-container {
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .account-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,.08);
+            margin-bottom: 20px;
+        }
+
+        .account-links {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .account-links a, .account-links button {
+            padding: 18px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #222;
+            background: white;
+            cursor: pointer;
+            font-size: 16px;
+            text-align: left;
+        }
+
+        .account-links a:hover, .account-links button:hover {
+            border-color: #3157d5;
+        }
+
+        .profile-info p {
+            margin: 12px 0;
+        }
+
+        .logout-button {
+            background: #dc2626 !important;
+            color: white !important;
+            border: none !important;
+        }
+
+        @media(max-width: 550px) {
+            .account-links {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+/* CUSTOMER PROFILE */
+
+#profile-form {
+    margin-top: 20px;
+}
+
+#profile-form .form-group {
+    margin-bottom: 18px;
+}
+
+#profile-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+#profile-form input,
+#profile-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+#profile-form input:focus,
+#profile-form textarea:focus {
+    outline: none;
+    border-color: #3157d5;
+}
+
+#profile-form button {
+    padding: 13px 24px;
+    background: #3157d5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#profile-message {
+    margin-top: 15px;
+    font-weight: 600;
+}
+    </style>
+
+
+</head>
+<body>
+
+<header class="auth-header">
+    <a href="index.html" class="brand">Shop<span>Ease.</span></a>
+    <a href="index.html" class="back-home">← Back to Store</a>
+</header>
+
+<main class="account-container">
+
+    <section class="account-card">
+        <h1>My Account</h1>
+        <p>Welcome to your ShopEase dashboard!</p>
+
+        <div class="profile-info">
+            <p><strong>Name:</strong> <span id="user-name"></span></p>
+            <p><strong>Email:</strong> <span id="user-email"></span></p>
+        </div>
+    </section>
+
+    <section class="account-card">
+        <h2>My Shopping</h2>
+
+        <div class="account-links">
+            <a href="index.html#products">🛍️ Continue Shopping</a>
+            <a href="index.html">🏠 Back to Home</a>
+            <a href="cart.html">🛒 My Cart</a>
+            <button class="logout-button" id="account-logout">
+                Logout
+            </button>
+        </div>
+    </section>
+
+<section class="account-card">
+    <h2>My Profile</h2>
+    <p>Manage your personal and delivery information.</p>
+
+    <form id="profile-form">
+
+        <div class="form-group">
+            <label for="profile-name">Full Name</label>
+            <input
+                type="text"
+                id="profile-name"
+                placeholder="Enter your name"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="profile-phone">Phone Number</label>
+            <input
+                type="tel"
+                id="profile-phone"
+                placeholder="Enter 10-digit phone number"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="profile-address">Delivery Address</label>
+            <textarea
+                id="profile-address"
+                rows="4"
+                placeholder="Enter your complete delivery address"
+                required
+            ></textarea>
+        </div>
+
+        <button type="submit" class="auth-button">
+            Save Profile
+        </button>
+
+        <p id="profile-message" aria-live="polite"></p>
+
+    </form>
+</section>
+
+
+<section class="orders-section">
+    <h2>My Orders</h2>
+    <p>View your previous purchases and order details.</p>
+
+    <div id="orders-container">
+        Loading orders...
+    </div>
+</section>
+
+</main>
+
+
+
+</body>
+</html>
+
+
+
+<script src="orders.js"></script>
+<script src="profile.js"></script>
+</body>
+</html>
+
+
+</main>
+
+<script>
+    const user = JSON.parse(
+        localStorage.getItem("shopease_loggedInUser") ||
+        sessionStorage.getItem("shopease_loggedInUser") ||
+        "null"
+    );
+
+    if (!user) {
+        window.location.href = "login.html";
+    } else {
+        document.getElementById("user-name").textContent = user.name;
+        document.getElementById("user-email").textContent = user.email;
+    }
+
+    document.getElementById("account-logout").addEventListener("click", () => {
+        localStorage.removeItem("shopease_loggedInUser");
+        sessionStorage.removeItem("shopease_loggedInUser");
+        window.location.href = "index.html";
+    });
+</script>
+
+
+
+</body>
+</html>
