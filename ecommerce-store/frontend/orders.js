@@ -134,7 +134,7 @@ async function cancelOrder(orderId, button) {
         button.textContent = "Cancelling...";
 
         const response = await fetch(
-            `http://localhost:5001/api/orders/${orderId}/cancel`,
+            `https://shopease-ecommerce-1-2esg.onrender.com/api/orders/${orderId}/cancel`,
             {
                 method: "PUT",
                 headers: {
@@ -303,7 +303,7 @@ async function loadOrders() {
         ordersContainer.textContent = "Loading your orders...";
 
         const response = await fetch(
-            "http://localhost:5001/api/orders/my-orders",
+            "https://shopease-ecommerce-1-2esg.onrender.com/api/orders/my-orders",
             {
                 method: "GET",
                 headers: {

@@ -458,7 +458,7 @@ function showToast(message) {
 async function initializeProductDetails() {
     try {
         const response = await fetch(
-            "http://localhost:5001/api/products"
+            "https://shopease-ecommerce-1-2esg.onrender.com/api/products"
         );
 
         const data = await response.json();

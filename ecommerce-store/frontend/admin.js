@@ -3,8 +3,9 @@
 "use strict";
 
 // API URLs
-const ORDER_API = "http://localhost:5001/api/orders";
-const PRODUCT_API = "http://localhost:5001/api/products";
+
+const ORDER_API = "https://shopease-ecommerce-1-2esg.onrender.com/api/orders";
+const PRODUCT_API = "https://shopease-ecommerce-1-2esg.onrender.com/api/products";
 
 // HTML elements
 const ordersContainer = document.getElementById("admin-orders");

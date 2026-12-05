@@ -854,7 +854,7 @@ elements.checkoutBtn?.addEventListener("click", goToCheckout);
 async function initializeApp() {
 
     try {
-        const response = await fetch("http://localhost:5001/api/products");
+        const response = await fetch("https://shopease-ecommerce-1-2esg.onrender.com/api/products");
         const data = await response.json();
 
         if (!response.ok || !data.success) {
